@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BlackFoot Broadcasting Channel — Legion Wars Season I</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #b8860b;
+    --gold-light: #d4a012;
+    --blue: #4a9eff;
+    --purple: #a87fff;
+    --red: #ff5544;
+    --bg: #08080f;
+    --bg2: #0b0b18;
+    --bg3: #0f0f20;
+    --border: #1e1e2e;
+    --border2: #2a2a3a;
+    --text: #f0ede6;
+    --text2: #aaa;
+    --text3: #555;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--bg2);
+    border-bottom: 3px solid var(--gold);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    width: 46px; height: 46px;
+    background: var(--gold);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; color: var(--bg);
+    letter-spacing: 0.5px; flex-shrink: 0;
+  }
+  .channel-name { font-size: 20px; font-weight: 600; color: var(--text); }
+  .channel-sub { font-size: 10px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .phase-badge {
+    background: #1a1a2e; border: 1px solid var(--gold);
+    color: var(--gold); font-size: 10px; padding: 4px 10px;
+    border-radius: 4px; letter-spacing: 1px; font-weight: 600;
+  }
+  .live-badge {
+    background: #cc2200; color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 4px 10px; border-radius: 4px;
+    letter-spacing: 1px; display: flex; align-items: center; gap: 6px;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #fff;
+    animation: blink 1.4s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--gold);
+    height: 32px; display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .ticker-label {
+    background: var(--bg); color: var(--gold);
+    font-size: 10px; font-weight: 700;
+    padding: 0 14px; height: 100%;
+    display: flex; align-items: center;
+    letter-spacing: 2px; flex-shrink: 0;
+    border-right: 2px solid var(--bg);
+  }
+  .ticker-track { overflow: hidden; flex: 1; }
+  .ticker-inner {
+    display: inline-flex; gap: 0;
+    animation: ticker 70s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-inner span {
+    font-size: 12px; font-weight: 600; color: var(--bg);
+    padding: 0 48px 0 0;
+  }
+  .ticker-inner span::before { content: "◆  "; font-size: 9px; }
+  @keyframes ticker { 0%{ transform: translateX(0); } 100%{ transform: translateX(-50%); } }
+
+  /* ── NAV ── */
+  .nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    display: flex; padding: 0 24px;
+  }
+  .nav-tab {
+    padding: 12px 16px; font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text3); cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-tab:hover { color: var(--text2); }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 0;
+    min-height: calc(100vh - 120px);
+  }
+
+  /* ── FEED PANEL ── */
+  .feed-panel {
+    border-right: 1px solid var(--border);
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* Stories */
+  .story {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .story:hover { background: var(--bg3); }
+  .story.featured {
+    background: #0d0d22;
+    border-left: 3px solid var(--gold);
+    padding-left: 17px;
+  }
+  .story-tag {
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .tag-blue { color: var(--blue); }
+  .tag-purple { color: var(--purple); }
+  .tag-red { color: var(--red); }
+  .tag-gold { color: var(--gold); }
+  .tag-white { color: var(--text3); }
+  .story-headline {
+    font-size: 14px; font-weight: 600;
+    color: #e8e5de; line-height: 1.45;
+    margin-bottom: 5px;
+  }
+  .story-meta { font-size: 11px; color: var(--text3); }
+
+  /* Battle cards */
+  .battle-card {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .battle-factions {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+  .faction-pill {
+    font-size: 10px; font-weight: 700; padding: 3px 10px;
+    border-radius: 3px; letter-spacing: 0.8px;
+  }
+  .pill-blue { background: #0d2044; color: var(--blue); }
+  .pill-purple { background: #1a0d44; color: var(--purple); }
+  .pill-red { background: #2a0d0d; color: var(--red); }
+  .vs { font-size: 11px; color: var(--text3); font-weight: 700; }
+  .battle-title {
+    font-size: 13px; font-weight: 600; color: #e0ddd6;
+    line-height: 1.4; margin-bottom: 10px;
+  }
+  .battle-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px;
+  }
+  .stat { font-size: 11px; color: var(--text3); }
+  .stat span { color: var(--text2); font-weight: 500; }
+  .victory-pill {
+    display: inline-block; margin-top: 8px;
+    font-size: 9px; font-weight: 700; padding: 3px 8px;
+    border-radius: 3px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .win-blue { background: #0d2044; color: var(--blue); }
+  .win-purple { background: #1a0d44; color: var(--purple); }
+  .win-red { background: #2a0d0d; color: var(--red); }
+  .pyrrhic-note {
+    margin-top: 8px; padding: 6px 10px;
+    background: #1a1a00; border-left: 2px solid var(--gold);
+    font-size: 11px; color: var(--gold);
+  }
+
+  /* Leaders */
+  .leader-card {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .leader-name { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  .leader-title { font-size: 11px; color: var(--text3); margin-bottom: 10px; }
+  .leader-quote {
+    font-size: 13px; color: var(--text2); line-height: 1.6;
+    border-left: 2px solid var(--gold);
+    padding-left: 10px; font-style: italic;
+  }
+
+  /* Economy */
+  .econ-card {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .econ-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .econ-icon { font-size: 16px; }
+  .econ-title { font-size: 13px; font-weight: 600; color: #e0ddd6; }
+  .econ-body { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .stat-pill {
+    display: inline-block; margin-top: 6px;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 3px;
+  }
+  .stat-up { background: #2a0d0d; color: var(--red); }
+  .stat-gold { background: #1a1200; color: var(--gold); }
+  .stat-blue-bg { background: #0d1a2a; color: var(--blue); }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    display: flex; flex-direction: column;
+  }
+  .sidebar-section {
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-header {
+    padding: 10px 14px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--text3);
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .viewers { font-size: 11px; color: var(--text3); }
+
+  /* Chat */
+  .chat-messages {
+    height: 340px; overflow-y: auto;
+    padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 12px;
+    scrollbar-width: thin; scrollbar-color: var(--border2) transparent;
+  }
+  .chat-messages::-webkit-scrollbar { width: 3px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border2); }
+  .msg { display: flex; flex-direction: column; gap: 2px; }
+  .msg-name { font-size: 11px; font-weight: 600; }
+  .msg-text { font-size: 12px; color: #888; line-height: 1.5; }
+  .msg-time { font-size: 10px; color: var(--text3); }
+  .n-gold { color: var(--gold); }
+  .n-blue { color: var(--blue); }
+  .n-purple { color: var(--purple); }
+  .n-red { color: var(--red); }
+  .n-green { color: #4aaa6a; }
+  .chat-input-wrap {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 8px;
+  }
+  .chat-input {
+    flex: 1; background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 6px; color: var(--text);
+    font-size: 12px; padding: 7px 10px; outline: none;
+    font-family: inherit;
+  }
+  .chat-input:focus { border-color: var(--gold); }
+  .chat-input::placeholder { color: var(--text3); }
+  .send-btn {
+    background: var(--gold); border: none;
+    border-radius: 6px; color: var(--bg);
+    font-size: 12px; font-weight: 700;
+    padding: 7px 13px; cursor: pointer; flex-shrink: 0;
+    font-family: inherit;
+  }
+  .send-btn:hover { background: var(--gold-light); }
+
+  /* War Status */
+  .war-status { padding: 12px 14px; }
+  .faction-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 0; border-bottom: 1px solid var(--border);
+  }
+  .faction-row:last-child { border-bottom: none; }
+  .faction-dot {
+    width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+  }
+  .f-blue { background: var(--blue); }
+  .f-purple { background: var(--purple); }
+  .f-red { background: var(--red); }
+  .f-gold { background: var(--gold); }
+  .f-white { background: var(--text2); }
+  .faction-label { font-size: 12px; font-weight: 600; flex: 1; }
+  .faction-status { font-size: 10px; color: var(--text3); text-align: right; }
+  .status-offense { color: var(--red) !important; font-weight: 600; }
+  .status-defense { color: var(--blue) !important; font-weight: 600; }
+  .status-wait { color: var(--gold) !important; font-weight: 600; }
+  .status-neutral { color: var(--text3) !important; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; color: var(--text3);
+  }
+  .footer-logo { font-size: 13px; font-weight: 700; color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { border-top: 1px solid var(--border); }
+    .channel-name { font-size: 15px; }
+    .header { padding: 10px 14px; }
+    .phase-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">BBC</div>
+  <div>
+    <div class="channel-name">Blackfoot Broadcasting Channel</div>
+    <div class="channel-sub">Your Frontline Source — Legion Wars Season I</div>
+  </div>
+  <div class="header-right">
+    <div class="phase-badge">PHASE II</div>
+    <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">BREAKING</div>
+  <div class="ticker-track">
+    <div class="ticker-inner" id="ticker">
+      <span>🔵 NINE BATTLES — Octavian claims 7 victories, seizes city and town in most dominant day of the war</span>
+      <span>🔴 Rhunic defeats Morris · 🟣 Ruvaak defeats Morris — Octavian 6th Imperial Forces repelled by two factions</span>
+      <span>🟣 SamuilMokri loses THREE consecutive formations — most punished commander of the war</span>
+      <span>🟣 General Angel holds — delivers Octavian's only defeat of Phase II in savage city battle</span>
+      <span>🔴 Caudillo Rhunic suffers first battlefield defeat — El Cid's legend of patience cracked</span>
+      <span>🔵 Hannibal redeems himself — destroys Lando's rebuilt 4th Tercio Corp with 1,631 kills</span>
+      <span>🟣 Illyria "Poet" falls for second consecutive time — 10th Pharaoh Division destroyed</span>
+      <span>⚠️ Three battles remain on the horizon — the war is not over</span>
+      <span>🔵 NINE BATTLES — Octavian claims 7 victories, seizes city and town in most dominant day of the war</span>
+      <span>🔴🟣 Rhunic and Ruvaak both defeat Morris — Lepidus and Antony answer Octavian's advance</span>
+      <span>🟣 SamuilMokri loses THREE consecutive formations — most punished commander of the war</span>
+      <span>🟣 General Angel holds — delivers Octavian's only defeat of Phase II in savage city battle</span>
+      <span>🔴 Caudillo Rhunic suffers first battlefield defeat — El Cid's legend of patience cracked</span>
+      <span>🔵 Hannibal redeems himself — destroys Lando's rebuilt 4th Tercio Corp with 1,631 kills</span>
+      <span>🟣 Illyria "Poet" falls for second consecutive time — 10th Pharaoh Division destroyed</span>
+      <span>⚠️ Three battles remain on the horizon — the war is not over</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-tab active" onclick="switchTab('stories', this)">Top Stories</div>
+  <div class="nav-tab" onclick="switchTab('battles', this)">Battle Reports</div>
+  <div class="nav-tab" onclick="switchTab('leaders', this)">Leaders</div>
+  <div class="nav-tab" onclick="switchTab('economy', this)">Economy</div>
+  <div class="nav-tab" onclick="switchTab('anthems', this)">🎵 Anthems</div>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- FEED -->
+  <div class="feed-panel">
+
+    <!-- STORIES -->
+    <div class="tab-pane active" id="tab-stories">
+      <div class="story featured">
+        <div class="story-tag tag-blue">🔵 Octavian — Breaking</div>
+        <div class="story-headline">NINE BATTLES. PHASE II COMPLETE — Octavian leads 5-3, Antony and Lepidus each claim two victories. One city and one town seized. The war is closer than it looked.</div>
+        <div class="story-meta">JUST IN · Phase II most dominant single-day campaign of the war</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-blue">🔵 Octavian</div>
+        <div class="story-headline">General Morris falls to both Rhunic AND Ruvaak — Octavian's 6th Imperial Forces repelled by Lepidus and Antony on the same day</div>
+        <div class="story-meta">Today · Rhunic and Ruvaak both claim significant victories against the 6th Imperial Forces</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-blue">🔵 Octavian</div>
+        <div class="story-headline">Hannibal rebounds — destroys Lando's rebuilt 4th Tercio Corp after two consecutive formation losses</div>
+        <div class="story-meta">Today · 1,631 kills, only 703 losses — cleanest performance of the war</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-purple">🟣 Antony</div>
+        <div class="story-headline">SamuilMokri loses THREE consecutive formations — the most rebuilt and most punished commander of the war</div>
+        <div class="story-meta">Today · Crisis of attrition deepens across Antony's Pharaoh Divisions</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-purple">🟣 Antony</div>
+        <div class="story-headline">General Angel stands alone — delivers Octavian's only defeat of Phase II in savage city battle</div>
+        <div class="story-meta">Today · 6th Pharaoh Division: Antony's last unbroken wall</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-red">🔴 Lepidus</div>
+        <div class="story-headline">Caudillo Rhunic suffers first battlefield defeat — El Cid's myth of patience shattered by General Morris</div>
+        <div class="story-meta">Today · 1st Tercio Corp destroyed, Rhunic must rebuild</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-purple">🟣 Antony</div>
+        <div class="story-headline">Queen Mia denied twice — Olaf "Hunter of Thrones" defeats the Cow Queen in back-to-back engagements</div>
+        <div class="story-meta">Today · Mia's 5th Pharaoh Division broken, third rebuild required</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-red">🔴 Lepidus</div>
+        <div class="story-headline">Caudillo Rhunic seals Strait of Gibraltar — trade with western Africa severed indefinitely</div>
+        <div class="story-meta">29 min ago · Economic warfare escalates</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-gold">🟡 Sunfire Dominion</div>
+        <div class="story-headline">High Imperator Graikos: "We will not expand — but we will defend with unyielding force"</div>
+        <div class="story-meta">47 min ago · Defensive posture maintained</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-white">📡 BBC</div>
+        <div class="story-headline">BBC declares full independence — BlackFoot raises Zulu warrior army in Italy alongside Sunfire Dominion</div>
+        <div class="story-meta">1 hr ago · Press takes up arms</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-white">🌍 Global</div>
+        <div class="story-headline">Food and luxury goods surge 17% — smaller nations forced to choose sides as armies advance</div>
+        <div class="story-meta">2 hr ago · Economic crisis deepens</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-purple">🟣 Antony</div>
+        <div class="story-headline">Queen Mia closes the Suez Canal — Mediterranean spice imports blocked in sweeping trade strike</div>
+        <div class="story-meta">3 hr ago · Naval blockade active</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-blue">🔵 Octavian</div>
+        <div class="story-headline">Emperor Cristian executes 32 Antony merchants — declares they were spies, vows retribution in blood</div>
+        <div class="story-meta">6 hr ago · Sparked the opening of The Western Tri-Power Conflict</div>
+      </div>
+      <div class="story">
+        <div class="story-tag tag-gold">🟡 Diplomacy</div>
+        <div class="story-headline">Rhunic and Cristian exchange cold words at Sunfire Diplomacy Council — tension without hostility</div>
+        <div class="story-meta">8 hr ago · Analysts: "This is not peace. It is patience."</div>
+      </div>
+    </div>
+
+    <!-- BATTLES -->
+    <div class="tab-pane" id="tab-battles">
+
+      <div class="battle-card" style="background:#0d0d22; border-left:3px solid var(--gold); padding-left:17px;">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">PHASE II — 9 ENGAGEMENTS</span>
+        </div>
+        <div class="battle-title">Phase II Final Record — 🔵 Octavian: 5W/3L · 🟣 Antony: 2W/4L · 🔴 Lepidus: 2W/2L. One city and one town seized by Octavian.</div>
+        <div class="victory-pill win-blue">PHASE II COMPLETE — OCTAVIAN LEADS 5-3 · ANTONY &amp; LEPIDUS EACH CLAIM 2 WINS</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-red">🔴 LEPIDUS</span>
+        </div>
+        <div class="battle-title">General Morris — 6th Imperial Forces vs Caudillo Rhunic "El Cid" — 1st Tercio Corp</div>
+        <div class="battle-stats">
+          <div class="stat">🔵 Deployed: <span>2,010</span></div>
+          <div class="stat">🔴 Deployed: <span>1,860</span></div>
+          <div class="stat">🔵 Losses: <span>1,465</span></div>
+          <div class="stat">🔴 Losses: <span>900</span></div>
+          <div class="stat">🔵 Kills: <span>872</span></div>
+          <div class="stat">🔴 Kills: <span>1,458</span></div>
+        </div>
+        <div class="victory-pill win-red">LEPIDUS VICTORY — RHUNIC DEFEATS MORRIS</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-purple">🟣 ANTONY</span>
+        </div>
+        <div class="battle-title">General Morris — 6th Imperial Forces vs General Ruvaak — 4th Pharaoh Division</div>
+        <div class="battle-stats">
+          <div class="stat">🔵 Deployed: <span>2,130</span></div>
+          <div class="stat">🟣 Deployed: <span>1,770</span></div>
+          <div class="stat">🔵 Losses: <span>1,357</span></div>
+          <div class="stat">🟣 Losses: <span>569</span></div>
+          <div class="stat">🔵 Kills: <span>527</span></div>
+          <div class="stat">🟣 Kills: <span>1,343</span></div>
+        </div>
+        <div class="victory-pill win-purple">ANTONY VICTORY — RUVAAK REPELS MORRIS</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-purple">🟣 ANTONY</span>
+        </div>
+        <div class="battle-title">General Hannibal — 9th Imperial Forces (rebuilt) vs General Angel — 6th Pharaoh Division</div>
+        <div class="battle-stats">
+          <div class="stat">🔵 Deployed: <span>2,520</span></div>
+          <div class="stat">🟣 Deployed: <span>2,560</span></div>
+          <div class="stat">🔵 Losses: <span>2,129</span></div>
+          <div class="stat">🟣 Losses: <span>2,124</span></div>
+          <div class="stat">🔵 Kills: <span>1,983</span></div>
+          <div class="stat">🟣 Kills: <span>2,080</span></div>
+        </div>
+        <div class="victory-pill win-purple">ANTONY VICTORY — ANGEL HOLDS THE CITY</div>
+        <div class="pyrrhic-note">⚠️ Hannibal's 9th Imperial Forces destroyed — second consecutive formation lost</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-purple">🟣 ANTONY</span>
+        </div>
+        <div class="battle-title">General JakJa "The Original" — 3rd Imperial Forces vs General SamuilMokri — 7th Pharaoh Division (rebuilt)</div>
+        <div class="battle-stats">
+          <div class="stat">🔵 Deployed: <span>2,960</span></div>
+          <div class="stat">🟣 Deployed: <span>2,340</span></div>
+          <div class="stat">🔵 Losses: <span>1,332</span></div>
+          <div class="stat">🟣 Losses: <span>1,353</span></div>
+          <div class="stat">🔵 Kills: <span>1,342</span></div>
+          <div class="stat">🟣 Kills: <span>1,236</span></div>
+        </div>
+        <div class="victory-pill win-blue">OCTAVIAN VICTORY — SAMUIL'S SECOND LOSS</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-red">🔴 LEPIDUS</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-purple">🟣 ANTONY</span>
+        </div>
+        <div class="battle-title">General EE — 3rd Tercio Corp vs General Illyria "Poet" — 10th Pharaoh Division (rebuilt)</div>
+        <div class="battle-stats">
+          <div class="stat">🔴 Deployed: <span>1,680</span></div>
+          <div class="stat">🟣 Deployed: <span>1,980</span></div>
+          <div class="stat">🔴 Losses: <span>1,315</span></div>
+          <div class="stat">🟣 Losses: <span>1,495</span></div>
+          <div class="stat">🔴 Kills: <span>1,412</span></div>
+          <div class="stat">🟣 Kills: <span>1,213</span></div>
+        </div>
+        <div class="victory-pill win-red">LEPIDUS PYRRHIC VICTORY — ILLYRIA FALLS AGAIN</div>
+        <div class="pyrrhic-note">⚠️ EE's 3rd Tercio Corp combat ineffective. Illyria's 10th Pharaoh Division destroyed — second consecutive defeat</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-purple">🟣 ANTONY</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+        </div>
+        <div class="battle-title">Queen Mia — 5th Pharaoh Division (rebuilt) vs General Olaf "Hunter of Thrones" — 5th Imperial Forces</div>
+        <div class="battle-stats">
+          <div class="stat">🟣 Deployed: <span>1,800</span></div>
+          <div class="stat">🔵 Deployed: <span>2,070</span></div>
+          <div class="stat">🟣 Losses: <span>1,523</span></div>
+          <div class="stat">🔵 Losses: <span>1,485</span></div>
+          <div class="stat">🟣 Kills: <span>1,449</span></div>
+          <div class="stat">🔵 Kills: <span>1,508</span></div>
+        </div>
+        <div class="victory-pill win-blue">OCTAVIAN VICTORY — OLAF HUNTS THE QUEEN AGAIN</div>
+        <div class="pyrrhic-note">⚠️ Mia's second consecutive defeat — 5th Pharaoh Division broken</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-red">🔴 LEPIDUS</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+        </div>
+        <div class="battle-title">General Nerevarine — 5th Tercio Corp vs Emperor Cristian — 4th Imperial Forces (rebuilt)</div>
+        <div class="battle-stats">
+          <div class="stat">🔴 Deployed: <span>1,980</span></div>
+          <div class="stat">🔵 Deployed: <span>1,740</span></div>
+          <div class="stat">🔴 Losses: <span>1,055</span></div>
+          <div class="stat">🔵 Losses: <span>1,303</span></div>
+          <div class="stat">🔴 Kills: <span>1,257</span></div>
+          <div class="stat">🔵 Kills: <span>1,004</span></div>
+        </div>
+        <div class="victory-pill win-blue">OCTAVIAN PYRRHIC VICTORY — CRISTIAN SURVIVES</div>
+        <div class="pyrrhic-note">⚠️ 4th Imperial Forces gutted — Nerevarine's 5th Tercio Corp destroyed</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-purple">🟣 ANTONY</span>
+        </div>
+        <div class="battle-title">General JakJa "The Original" — 4th Imperial Forces vs General SamuilMokri — 8th Pharaoh Division (3rd rebuild)</div>
+        <div class="battle-stats">
+          <div class="stat">🔵 Deployed: <span>2,840</span></div>
+          <div class="stat">🟣 Deployed: <span>2,440</span></div>
+          <div class="stat">🔵 Losses: <span>2,070</span></div>
+          <div class="stat">🟣 Losses: <span>2,111</span></div>
+          <div class="stat">🔵 Kills: <span>2,055</span></div>
+          <div class="stat">🟣 Kills: <span>2,013</span></div>
+        </div>
+        <div class="victory-pill win-blue">OCTAVIAN VICTORY — BLOODIEST BATTLE OF THE WAR</div>
+        <div class="pyrrhic-note">⚠️ SamuilMokri loses his THIRD formation. JakJa's 4th Imperial Forces combat ineffective.</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-red">🔴 LEPIDUS</span>
+        </div>
+        <div class="battle-title">General Hannibal — 10th Imperial Forces (3rd rebuild) vs General Lando "The Loud One" — 4th Tercio Corp (rebuilt)</div>
+        <div class="battle-stats">
+          <div class="stat">🔵 Deployed: <span>1,938</span></div>
+          <div class="stat">🔴 Deployed: <span>2,100</span></div>
+          <div class="stat">🔵 Losses: <span>703</span></div>
+          <div class="stat">🔴 Losses: <span>1,639</span></div>
+          <div class="stat">🔵 Kills: <span>1,631</span></div>
+          <div class="stat">🔴 Kills: <span>668</span></div>
+        </div>
+        <div class="victory-pill win-blue">OCTAVIAN VICTORY — HANNIBAL REDEEMED</div>
+        <div class="pyrrhic-note" style="background:#0d2200; border-color:#4aaa6a; color:#4aaa6a;">✅ Cleanest performance of the war — 703 losses, 1,631 kills. Lando silenced again.</div>
+      </div>
+        <div class="battle-stats">
+          <div class="stat">🟣 Deployed: <span>1,800</span></div>
+          <div class="stat">🔴 Deployed: <span>2,040</span></div>
+          <div class="stat">🟣 Losses: <span>787</span></div>
+          <div class="stat">🔴 Losses: <span>1,799</span></div>
+          <div class="stat">🟣 Kills: <span>1,793</span></div>
+          <div class="stat">🔴 Kills: <span>719</span></div>
+        </div>
+        <div class="victory-pill win-purple">ANTONY VICTORY — POET PREVAILS</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-purple">🟣 ANTONY</span>
+        </div>
+        <div class="battle-title">Gen. Hannibal — 2nd Imperial Forces vs Queen Mia — 1st Pharaoh Division</div>
+        <div class="battle-stats">
+          <div class="stat">🔵 Deployed: <span>1,878</span></div>
+          <div class="stat">🟣 Deployed: <span>2,040</span></div>
+          <div class="stat">🔵 Losses: <span>956</span></div>
+          <div class="stat">🟣 Losses: <span>1,150</span></div>
+          <div class="stat">🔵 Kills: <span>1,111</span></div>
+          <div class="stat">🟣 Kills: <span>924</span></div>
+        </div>
+        <div class="victory-pill win-blue">OCTAVIAN VICTORY — HANNIBAL HOLDS</div>
+        <div class="pyrrhic-note">⚠️ Classified as Pyrrhic Victory — nearly 51% of Imperial Forces lost</div>
+      </div>
+
+      <div class="battle-card">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">vs</span>
+          <span class="faction-pill pill-purple">🟣 ANTONY</span>
+        </div>
+        <div class="battle-title">Emperor Cristian — 1st Imperial Forces vs Gen. SamuilMokri — 3rd Pharaoh Division</div>
+        <div class="battle-stats">
+          <div class="stat">🔵 Deployed: <span>2,640</span></div>
+          <div class="stat">🟣 Deployed: <span>2,160</span></div>
+          <div class="stat">🔵 Losses: <span>1,670</span></div>
+          <div class="stat">🟣 Losses: <span>1,860</span></div>
+          <div class="stat">🔵 Kills: <span>1,766</span></div>
+          <div class="stat">🟣 Kills: <span>1,579</span></div>
+        </div>
+        <div class="victory-pill win-blue">OCTAVIAN VICTORY — BLOODIEST BATTLE YET</div>
+        <div class="pyrrhic-note">⚠️ Cristian lost 63% of his forces. SamuilMokri nearly broke Octavian lines.</div>
+      </div>
+
+      <div class="battle-card" style="background:#0d0d1a; border-left:3px solid var(--gold); padding-left:17px;">
+        <div class="battle-factions">
+          <span class="faction-pill pill-blue">🔵 OCTAVIAN</span>
+          <span class="vs">OFFENSIVE</span>
+          <span class="faction-pill pill-purple">🟣 ANTONY</span>
+        </div>
+        <div class="battle-title">Phase II — Multiple unfortified town assaults underway:<br>Hannibal vs Gen. Angel (6th Pharaoh) · JakJa "The Original" vs SamuilMokri · Cristian vs SamuilMokri</div>
+        <div class="victory-pill win-blue">ONGOING — OCTAVIAN PRESSING DEEP INTO ANTONY TERRITORY</div>
+      </div>
+
+    </div>
+
+    <!-- LEADERS -->
+    <div class="tab-pane" id="tab-leaders">
+      <div class="leader-card">
+        <div class="leader-name" style="color:var(--blue)">🔵 Tyrant Emperor Cristian</div>
+        <div class="leader-title">Octavian — 1st Imperial Forces — "The King of All Pebbles"</div>
+        <div class="leader-quote">"I DONT THINK I BALL AND THIS WRECKING BALL IS HEADING TOWARDS YO CAPITAL. Signed — The King of All Pebbles."</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-name" style="color:var(--purple)">🟣 Cow Queen Mia</div>
+        <div class="leader-title">Antony — 1st Pharaoh Division — Queen of the Antony Legion</div>
+        <div class="leader-quote">"When your walls crack, your men scatter, and your voice chokes on the reality you've been avoiding… no one will remember your threats. Only how loudly you fell."</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-name" style="color:var(--red)">🔴 Caudillo Rhunic "El Cid"</div>
+        <div class="leader-title">Lepidus — 1st Tercio Corp — Conqueror of the West</div>
+        <div class="leader-quote">"Let the child and the cow exhaust themselves. When they fall, I will claim what remains."</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-name" style="color:var(--gold)">🟡 High Imperator Graikos</div>
+        <div class="leader-title">Sunfire Dominion — The Fourth Power — "Auric Sovereign of the Center"</div>
+        <div class="leader-quote">"History will remember this not as a war of strength — but of arrogance. We do not seek conquest. But any who bring war to our borders will be met with unyielding force."</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-name" style="color:var(--text)">📡 BlackFoot</div>
+        <div class="leader-title">BBC Director — Independent Press — Zulu Commander, Italy</div>
+        <div class="leader-quote">"We are not aligned. We are not influenced. We report what is seen, not what is desired. We do not bend. We do not serve. And we will continue to report — regardless of consequence."</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-name" style="color:var(--purple)">🟣 General Illyria "Poet"</div>
+        <div class="leader-title">Antony — 9th Pharaoh Division — "The Mystical Voice"</div>
+        <div class="leader-quote">Poet's 9th Pharaoh Division executed a precision victory over Lando's 2nd Tercio Corp — 1,793 enemy eliminated against only 787 lost. Antony's most tactically dominant commander.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-name" style="color:var(--blue)">🔵 General Hannibal</div>
+        <div class="leader-title">Octavian — 2nd Imperial Forces</div>
+        <div class="leader-quote">Stood his ground against Queen Mia herself — a Pyrrhic triumph that cost Octavian nearly half its 2nd Imperial Forces. The most expensive victory of Phase I.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-name" style="color:var(--purple)">🟣 General SamuilMokri</div>
+        <div class="leader-title">Antony — 3rd Pharaoh Division</div>
+        <div class="leader-quote">Pushed Emperor Cristian's 1st Imperial Forces to the brink of collapse before being forced into retreat. The 3rd Pharaoh Division remains one of the most feared units on the field.</div>
+      </div>
+    </div>
+
+    <!-- ECONOMY -->
+    <div class="tab-pane" id="tab-economy">
+      <div class="econ-card">
+        <div class="econ-header">
+          <div class="econ-icon">📈</div>
+          <div class="econ-title">Global Price Surge</div>
+        </div>
+        <div class="econ-body">Food staples and luxury goods including meats and cheeses have surged across all neutral markets as citizens scramble to stockpile before supply chains fully collapse.</div>
+        <div><span class="stat-pill stat-up">+17% ACROSS ALL LUXURY GOODS</span></div>
+      </div>
+      <div class="econ-card">
+        <div class="econ-header">
+          <div class="econ-icon">⚓</div>
+          <div class="econ-title">🟣 Antony — Suez Canal Closed</div>
+        </div>
+        <div class="econ-body">Queen Mia has enacted a full closure of the Suez Canal. All spice imports and Mediterranean trade goods from the east have been severed. Antony retains control of southern resource corridors but faces growing economic isolation.</div>
+        <div><span class="stat-pill stat-gold">ACTIVE BLOCKADE</span></div>
+      </div>
+      <div class="econ-card">
+        <div class="econ-header">
+          <div class="econ-icon">🚧</div>
+          <div class="econ-title">🔴 Lepidus — Gibraltar Sealed</div>
+        </div>
+        <div class="econ-body">Caudillo Rhunic has sealed the Strait of Gibraltar, cutting off western Africa's resource corridor. While this limits Lepidus's own imports, it denies all three rival powers access to critical western trade lanes.</div>
+        <div><span class="stat-pill stat-up">WESTERN ROUTES SEVERED</span></div>
+      </div>
+      <div class="econ-card">
+        <div class="econ-header">
+          <div class="econ-icon">⚙️</div>
+          <div class="econ-title">🔵 Octavian — Full War Economy</div>
+        </div>
+        <div class="econ-body">Octavian territories have shifted to total military production. Civilian industries are being absorbed, merchant assets seized, and suspected foreign agents detained en masse. Rising taxation and food shortages are creating internal pressure.</div>
+        <div><span class="stat-pill stat-blue-bg">FULLY MILITARIZED</span></div>
+      </div>
+      <div class="econ-card">
+        <div class="econ-header">
+          <div class="econ-icon">🟡</div>
+          <div class="econ-title">Sunfire Dominion — Last Stable Market</div>
+        </div>
+        <div class="econ-body">The Dominion remains the only functioning neutral economy in the region, maintaining limited trade with all sides. Currency is stable but encirclement by three advancing powers creates extreme fragility. If drawn into war, the last stable market collapses overnight.</div>
+        <div><span class="stat-pill stat-gold">FRAGILE STABILITY</span></div>
+      </div>
+      <div class="econ-card">
+        <div class="econ-header">
+          <div class="econ-icon">🌍</div>
+          <div class="econ-title">Smaller Nations — Sovereignty Lost</div>
+        </div>
+        <div class="econ-body">Neutral and minor nations are being economically strangled, forced to align with the nearest major power for survival. Merchant routes intercepted, borders ignored, and trade agreements abandoned as the war swallows surrounding territories.</div>
+        <div><span class="stat-pill stat-up">AUTONOMY COLLAPSING</span></div>
+      </div>
+    </div>
+
+    <!-- ANTHEMS -->
+    <div class="tab-pane" id="tab-anthems">
+
+      <!-- HEADER -->
+      <div class="story featured">
+        <div class="story-tag tag-gold">🎵 BBC RECORDS — OFFICIAL SOUNDTRACK</div>
+        <div class="story-headline">Legion Wars Season I — Full Anthem Collection</div>
+        <div class="story-meta">4 Tracks · Epic R&B · Orchestral · Rock · BBC Records</div>
+      </div>
+
+      <!-- MUSIC PLAYER -->
+      <div style="padding:20px; border-bottom:1px solid #1e1e2e;">
+        <div style="background:#0b0b18;border:1px solid #2a2a3a;border-radius:14px;overflow:hidden;">
+
+          <!-- NOW PLAYING -->
+          <div style="padding:20px 20px 14px; border-bottom:1px solid #1a1a2e;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#555;margin-bottom:10px;">Now Playing</div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div id="player-art" style="width:56px;height:56px;background:linear-gradient(135deg,#b8860b,#7a5a07);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🎵</div>
+              <div style="flex:1;min-width:0;">
+                <div id="player-title" style="font-size:16px;font-weight:600;color:#f0ede6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Nine Battles Deep</div>
+                <div id="player-artist" style="font-size:12px;color:#b8860b;margin-top:2px;">BlackFoot Broadcasting Channel · BBC Records</div>
+                <div id="player-genre" style="font-size:10px;color:#555;margin-top:2px;">Powerful Epic R&B</div>
+              </div>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div style="margin-top:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:#555;margin-bottom:5px;">
+                <span id="player-current">0:00</span>
+                <span id="player-duration">0:00</span>
+              </div>
+              <div id="progress-bar-wrap" style="height:4px;background:#1e1e2e;border-radius:2px;cursor:pointer;position:relative;">
+                <div id="progress-bar-fill" style="height:100%;width:0%;background:#b8860b;border-radius:2px;transition:width 0.1s;"></div>
+              </div>
+            </div>
+
+            <!-- CONTROLS -->
+            <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;">
+              <button onclick="playerPrev()" style="background:none;border:none;color:#888;font-size:18px;cursor:pointer;padding:4px 8px;border-radius:6px;" title="Previous">⏮</button>
+              <button id="play-btn" onclick="playerToggle()" style="width:44px;height:44px;background:#b8860b;border:none;border-radius:50%;color:#08080f;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;">▶</button>
+              <button onclick="playerNext()" style="background:none;border:none;color:#888;font-size:18px;cursor:pointer;padding:4px 8px;border-radius:6px;" title="Next">⏭</button>
+              <div style="display:flex;align-items:center;gap:6px;margin-left:8px;">
+                <span style="font-size:12px;color:#555;">🔊</span>
+                <input id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.8"
+                  style="width:70px;accent-color:#b8860b;cursor:pointer;" oninput="playerVolume(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- TRACK LIST -->
+          <div style="padding:10px 0;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#555;padding:0 16px 8px;">Tracklist</div>
+
+            <div class="track-item active-track" id="track-0" onclick="playerLoad(0)" style="display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;transition:background 0.15s;border-left:3px solid #b8860b;">
+              <div style="width:22px;height:22px;background:#b8860b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#08080f;flex-shrink:0;font-weight:700;">1</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;color:#e0ddd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Nine Battles Deep</div>
+                <div style="font-size:10px;color:#555;margin-top:1px;">Powerful Epic R&B · Phase II Official Anthem</div>
+              </div>
+              <div style="font-size:10px;color:#b8860b;font-weight:700;flex-shrink:0;">▶ PLAYING</div>
+            </div>
+
+            <div class="track-item" id="track-1" onclick="playerLoad(1)" style="display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;transition:background 0.15s;border-left:3px solid transparent;">
+              <div style="width:22px;height:22px;background:#1e1e2e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#888;flex-shrink:0;font-weight:700;">2</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:500;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Static Over Thrones</div>
+                <div style="font-size:10px;color:#444;margin-top:1px;">Aggressive Rap · War Feed Static</div>
+              </div>
+              <div style="font-size:10px;color:#444;flex-shrink:0;">🎵</div>
+            </div>
+
+            <div class="track-item" id="track-2" onclick="playerLoad(2)" style="display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;transition:background 0.15s;border-left:3px solid transparent;">
+              <div style="width:22px;height:22px;background:#1e1e2e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#888;flex-shrink:0;font-weight:700;">3</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:500;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">We Do Not Bend</div>
+                <div style="font-size:10px;color:#444;margin-top:1px;">Epic War Anthem · BBC Independence</div>
+              </div>
+              <div style="font-size:10px;color:#444;flex-shrink:0;">🎵</div>
+            </div>
+
+            <div class="track-item" id="track-3" onclick="playerLoad(3)" style="display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;transition:background 0.15s;border-left:3px solid transparent;">
+              <div style="width:22px;height:22px;background:#1e1e2e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#888;flex-shrink:0;font-weight:700;">4</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:500;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">War of the Three Crowns</div>
+                <div style="font-size:10px;color:#444;margin-top:1px;">Rock Version · The Tri-Power Requiem</div>
+              </div>
+              <div style="font-size:10px;color:#444;flex-shrink:0;">🎵</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HIDDEN AUDIO + DATA -->
+      <audio id="bbc-audio" preload="none" style="display:none;"></audio>
+      <div id="track-data" style="display:none;"
+  data-0-src="BBC-_Nine_Battles_Deep.mp3"
+  data-0-title="Nine Battles Deep"
+  data-0-artist="BlackFoot Broadcasting Channel · BBC Records"
+  data-0-genre="Powerful Epic R&B"
+  data-0-art="🎵"
+  data-1-src="BBC-_Static_Over_Thrones.mp3"
+  data-1-title="Static Over Thrones"
+  data-1-artist="BlackFoot Broadcasting Channel · BBC Records"
+  data-1-genre="Aggressive Rap · War Feed"
+  data-1-art="📻"
+  data-2-src="BBC_-We_Do_Not_Bend.mp3"
+  data-2-title="We Do Not Bend"
+  data-2-artist="BlackFoot Broadcasting Channel · BBC Records"
+  data-2-genre="Epic War Anthem"
+  data-2-art="📡"
+  data-3-src="War_of_the_Three_Crowns__Rock_Version_.mp3"
+  data-3-title="War of the Three Crowns"
+  data-3-artist="BlackFoot Broadcasting Channel · BBC Records"
+  data-3-genre="Rock Version · Tri-Power Requiem"
+  data-3-art="👑"
+></div>
+
+      <!-- AI CHAT -->
+      <div style="padding:16px 20px; border-bottom:1px solid #1e1e2e;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#555;margin-bottom:12px;">📡 BBC WAR ROOM CHAT — Ask the Correspondent</div>
+        <div id="anthem-chat-messages" style="background:#0b0b18;border:1px solid #2a2a3a;border-radius:8px;height:320px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;margin-bottom:10px;scrollbar-width:thin;scrollbar-color:#2a2a3a transparent;"></div>
+        <div style="display:flex;gap:8px;">
+          <input id="anthem-chat-input" type="text" placeholder="Ask about the war, battles, or the anthems..." maxlength="200"
+            style="flex:1;background:#0f0f20;border:1px solid #2a2a3a;border-radius:6px;color:#f0ede6;font-size:13px;padding:8px 12px;outline:none;font-family:inherit;" />
+          <button id="anthem-chat-send" onclick="sendAnthemChat()"
+            style="background:#b8860b;border:none;border-radius:6px;color:#08080f;font-size:13px;font-weight:700;padding:8px 14px;cursor:pointer;font-family:inherit;flex-shrink:0;">Send</button>
+        </div>
+        <div style="font-size:10px;color:#444;margin-top:6px;">Powered by BBC Correspondent AI · Stays in-universe · Legion Wars only</div>
+      </div>
+
+    </div>
+
+  </div><!-- /feed-panel -->
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- WAR STATUS -->
+    <div class="sidebar-section">
+      <div class="sidebar-header">War Status</div>
+      <div class="war-status">
+        <div class="faction-row">
+          <div class="faction-dot f-blue"></div>
+          <div class="faction-label" style="color:var(--blue)">Octavian</div>
+          <div class="faction-status status-offense">DOMINANT</div>
+        </div>
+        <div class="faction-row">
+          <div class="faction-dot f-purple"></div>
+          <div class="faction-label" style="color:var(--purple)">Antony</div>
+          <div class="faction-status status-defense">FIGHTING BACK</div>
+        </div>
+        <div class="faction-row">
+          <div class="faction-dot f-red"></div>
+          <div class="faction-label" style="color:var(--red)">Lepidus</div>
+          <div class="faction-status status-wait">RESURGENT</div>
+        </div>
+        <div class="faction-row">
+          <div class="faction-dot f-gold"></div>
+          <div class="faction-label" style="color:var(--gold)">Sunfire</div>
+          <div class="faction-status status-defense">DEFENSIVE</div>
+        </div>
+        <div class="faction-row">
+          <div class="faction-dot f-white"></div>
+          <div class="faction-label">BBC</div>
+          <div class="faction-status status-wait">ARMED + LIVE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE CHAT -->
+    <div class="sidebar-section" style="flex:1; display:flex; flex-direction:column; min-height:0;">
+      <div class="sidebar-header">
+        Live Feed
+        <span class="viewers" id="viewers">1,247 watching</span>
+      </div>
+
+      <!-- NOT LOGGED IN STATE -->
+      <div id="chat-gate" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; gap:12px;">
+        <div style="font-size:22px;">📡</div>
+        <div style="font-size:13px; font-weight:600; color:var(--text); text-align:center;">Join the War Room</div>
+        <div style="font-size:11px; color:var(--text3); text-align:center; line-height:1.5;">Create an account or log in to chat with the BBC community live.</div>
+        <button onclick="openAuth('login')" style="width:100%; background:#b8860b; border:none; border-radius:6px; color:#08080f; font-size:13px; font-weight:700; padding:9px; cursor:pointer; font-family:inherit;">Log In</button>
+        <button onclick="openAuth('signup')" style="width:100%; background:transparent; border:1px solid #2a2a3a; border-radius:6px; color:var(--text); font-size:13px; font-weight:500; padding:9px; cursor:pointer; font-family:inherit;">Create Account</button>
+      </div>
+
+      <!-- LOGGED IN STATE -->
+      <div id="chat-live" style="flex:1; display:none; flex-direction:column; min-height:0;">
+        <div style="padding:6px 12px; background:#0b0b18; border-bottom:1px solid #1e1e2e; display:flex; align-items:center; justify-content:space-between;">
+          <span id="chat-username-badge" style="font-size:11px; font-weight:600; color:#b8860b;"></span>
+          <button onclick="logoutUser()" style="background:none; border:none; color:#555; font-size:10px; cursor:pointer; font-family:inherit; letter-spacing:0.5px;">Log out</button>
+        </div>
+        <div class="chat-messages" id="chat-messages" style="flex:1; overflow-y:auto;"></div>
+        <div class="chat-input-wrap">
+          <input class="chat-input" id="chat-input" placeholder="Say something..." maxlength="120" />
+          <button class="send-btn" id="send-btn">Send</button>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div><!-- /layout -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-logo">📡 BlackFoot Broadcasting Channel</div>
+    <div style="margin-top:4px;">Independent press. No alignment. No silence. Legion Wars Season I.</div>
+  </div>
+  <div style="text-align:right;">
+    <div style="color:var(--gold); font-weight:700;">WE DO NOT BEND.</div>
+    <div style="margin-top:4px;" id="clock"></div>
+  </div>
+</footer>
+
+<script>
+// ── Tab switching
+function switchTab(name, el) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+// ── Clock
+function updateClock() {
+  const d = new Date();
+  document.getElementById('clock').textContent = d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) + ' · Phase II Active';
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ── Chat
+const seedMsgs = [
+  { name:'MorrisWatch',    cls:'n-red',    text:'Rhunic beat Morris. Ruvaak beat Morris. Same day. Lepidus and Antony both answered.', t:''},
+  { name:'AngelStands',    cls:'n-purple', text:'Angel is the only reason Antony still has any dignity. That man held alone.',         t:''},
+  { name:'TercioSgt',      cls:'n-red',    text:'Rhunic lost once. Once. He will be back and it will be different.',                   t:''},
+  { name:'HannibalBack',   cls:'n-blue',   text:'1631 kills, 703 losses. Hannibal is BACK. Write that down.',                         t:''},
+  { name:'MokriLoyalist',  cls:'n-purple', text:'Three formations gone. SamuilMokri rebuilds again. That is a warrior not a quitter.', t:''},
+  { name:'BBC_Zulu',       cls:'n-green',  text:'BlackFoot Broadcasting Channel — still standing. Still independent. We do not bend.', t:''},
+  { name:'OlafHunter',     cls:'n-blue',   text:'Olaf hunted the Queen twice and won twice. The title fits perfectly.',                t:''},
+  { name:'IronBear',       cls:'n-gold',   text:'Nine battles in one day. Octavian is not just winning — they are taking the map.',    t:''},
+];
+const autoMsgs = [
+  { name:'FrontlineEye',   cls:'n-gold',   text:'Three battles still on the horizon. The war is not finished. Not even close.'},
+  { name:'ReportWatcher',  cls:'n-blue',   text:'Corrected record: Octavian 5-3 not 7-1. Rhunic and Ruvaak both beat Morris.'},
+  { name:'RedBanner',      cls:'n-red',    text:'Rhunic DID come back. He beat Morris. El Cid never lost. He was just waiting.'},
+  { name:'CristianFan',    cls:'n-blue',   text:'Emperor survived Nerevarine with a Pyrrhic win. Still standing. Still emperor.'},
+  { name:'NeutralVoice',   cls:'n-gold',   text:'BBC is the only voice reporting truth on both sides. Respect BlackFoot.'},
+  { name:'AntonyCrown',    cls:'n-purple', text:'Antony 1 win to 6 losses in Phase II. Mia needs to reorganize the whole command.'},
+  { name:'GoldGuard',      cls:'n-gold',   text:'Sunfire Dominion still watching. Graikos is the smartest man in this war.'},
+  { name:'PoetFan',        cls:'n-purple', text:'Illyria lost twice but she is rebuilding. The Poet always writes the final chapter.'},
+  { name:'SunfireScribe',  cls:'n-gold',   text:'If Octavian keeps seizing cities the Dominion will have to pick a side.'},
+  { name:'JakJaFan',       cls:'n-blue',   text:'JakJa vs SamuilMokri for the third time. 4100 combined casualties. Insane battle.'},
+];
+
+let autoIdx = 0;
+const chatEl = document.getElementById('chat-messages');
+
+function nowTime() {
+  const d = new Date();
+  return d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+
+function appendMsg(name, cls, text, time) {
+  const div = document.createElement('div');
+  div.className = 'msg';
+  div.innerHTML = `<span class="msg-name ${cls}">${name}</span><span class="msg-text">${text}</span><span class="msg-time">${time || nowTime()}</span>`;
+  chatEl.appendChild(div);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  if (chatEl.children.length > 60) chatEl.removeChild(chatEl.firstChild);
+}
+
+seedMsgs.forEach(m => appendMsg(m.name, m.cls, m.text, m.t));
+
+setInterval(() => {
+  const m = autoMsgs[autoIdx % autoMsgs.length];
+  appendMsg(m.name, m.cls, m.text);
+  autoIdx++;
+}, 9000);
+
+document.getElementById('send-btn').onclick = () => {
+  const inp = document.getElementById('chat-input');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  appendMsg('You', 'n-gold', txt);
+  inp.value = '';
+};
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('send-btn').click();
+});
+
+// ── Viewer count
+let viewers = 1247;
+setInterval(() => {
+  viewers += Math.floor(Math.random() * 9) - 4;
+  if (viewers < 900) viewers = 900;
+  document.getElementById('viewers').textContent = viewers.toLocaleString() + ' watching';
+}, 5000);
+
+// ── MUSIC PLAYER ─────────────────────────────────────────────
+const audio = document.getElementById('bbc-audio');
+const trackData = document.getElementById('track-data');
+let currentTrack = 0;
+let isPlaying = false;
+
+const trackMeta = [
+  { title:'Nine Battles Deep', artist:'BlackFoot Broadcasting Channel · BBC Records', genre:'Powerful Epic R&B', art:'🎵' },
+  { title:'Static Over Thrones', artist:'BlackFoot Broadcasting Channel · BBC Records', genre:'Aggressive Rap · War Feed', art:'📻' },
+  { title:'We Do Not Bend', artist:'BlackFoot Broadcasting Channel · BBC Records', genre:'Epic War Anthem', art:'📡' },
+  { title:'War of the Three Crowns', artist:'BlackFoot Broadcasting Channel · BBC Records', genre:'Rock Version · Tri-Power Requiem', art:'👑' },
+];
+
+function fmt(s) {
+  if (isNaN(s)) return '0:00';
+  const m = Math.floor(s/60), sec = Math.floor(s%60);
+  return m + ':' + String(sec).padStart(2,'0');
+}
+
+function playerLoad(idx, autoplay) {
+  currentTrack = idx;
+  const src = trackData.getAttribute('data-' + idx + '-src');
+  const meta = trackMeta[idx];
+  audio.src = src;
+  audio.volume = parseFloat(document.getElementById('vol-slider').value);
+  document.getElementById('player-title').textContent = meta.title;
+  document.getElementById('player-artist').textContent = meta.artist;
+  document.getElementById('player-genre').textContent = meta.genre;
+  document.getElementById('player-art').textContent = meta.art;
+  document.getElementById('progress-bar-fill').style.width = '0%';
+  document.getElementById('player-current').textContent = '0:00';
+  document.getElementById('player-duration').textContent = '0:00';
+
+  // Update track list UI
+  document.querySelectorAll('.track-item').forEach((el, i) => {
+    const numDiv = el.querySelector('div:first-child');
+    const labelDiv = el.querySelector('div:last-child');
+    if (i === idx) {
+      el.style.borderLeftColor = '#b8860b';
+      el.style.background = '#0d0d22';
+      numDiv.style.background = '#b8860b';
+      numDiv.style.color = '#08080f';
+      labelDiv.textContent = '▶ PLAYING';
+      labelDiv.style.color = '#b8860b';
+    } else {
+      el.style.borderLeftColor = 'transparent';
+      el.style.background = 'transparent';
+      numDiv.style.background = '#1e1e2e';
+      numDiv.style.color = '#888';
+      labelDiv.textContent = '🎵';
+      labelDiv.style.color = '#444';
+    }
+  });
+
+  if (autoplay !== false) {
+    audio.play().then(() => { isPlaying = true; document.getElementById('play-btn').textContent = '⏸'; }).catch(()=>{});
+  }
+}
+
+function playerToggle() {
+  if (!audio.src || audio.src === window.location.href) { playerLoad(currentTrack); return; }
+  if (isPlaying) {
+    audio.pause(); isPlaying = false; document.getElementById('play-btn').textContent = '▶';
+  } else {
+    audio.play().then(() => { isPlaying = true; document.getElementById('play-btn').textContent = '⏸'; }).catch(()=>{});
+  }
+}
+
+function playerNext() {
+  playerLoad((currentTrack + 1) % trackMeta.length);
+}
+
+function playerPrev() {
+  if (audio.currentTime > 3) { audio.currentTime = 0; return; }
+  playerLoad((currentTrack - 1 + trackMeta.length) % trackMeta.length);
+}
+
+function playerVolume(v) { audio.volume = parseFloat(v); }
+
+audio.addEventListener('timeupdate', () => {
+  if (!audio.duration) return;
+  const pct = (audio.currentTime / audio.duration) * 100;
+  document.getElementById('progress-bar-fill').style.width = pct + '%';
+  document.getElementById('player-current').textContent = fmt(audio.currentTime);
+  document.getElementById('player-duration').textContent = fmt(audio.duration);
+});
+
+audio.addEventListener('ended', () => { playerNext(); });
+
+document.getElementById('progress-bar-wrap').addEventListener('click', (e) => {
+  if (!audio.duration) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  audio.currentTime = pct * audio.duration;
+});
+// ── END MUSIC PLAYER ─────────────────────────────────────────
+
+// ── ANTHEM AI CHAT ──────────────────────────────────────────
+const anthemChatEl = document.getElementById('anthem-chat-messages');
+const anthemInput  = document.getElementById('anthem-chat-input');
+
+const communityMsgs = [
+  { name:'WolfRunning',    cls:'n-gold',   text:'Nine Battles Deep goes CRAZY. Morris deserved his own verse.' },
+  { name:'PharaohWatch',   cls:'n-purple', text:'Angel holding that city alone is the real story of Phase II.' },
+  { name:'TercioSgt',      cls:'n-red',    text:'Rhunic losing hurts but El Cid is still patient. He will return.' },
+  { name:'BBC_Zulu',       cls:'n-green',  text:'We Do Not Bend is the BBC anthem forever. That song hits different.' },
+  { name:'MokriLoyalist',  cls:'n-purple', text:'SamuilMokri losing 3 armies and still showing up — warrior mentality.' },
+  { name:'HannibalBack',   cls:'n-blue',   text:'Hannibal redeemed. 1631 kills. THATS my general right there.' },
+  { name:'IronBear',       cls:'n-gold',   text:'War of Three Crowns Rock Version goes HARD. Best track on the album.' },
+  { name:'ElCidFan',       cls:'n-red',    text:'Static Over Thrones is literally about El Cid stepping out. Fire.' },
+  { name:'FrontlineEye',   cls:'n-gold',   text:'Asia Minor is still the biggest theater. 3 battles left on horizon.' },
+  { name:'AntonyCrown',    cls:'n-purple', text:'Antony is not done. We have Angel, we have Illyria, we have Mia. Watch.' },
+  { name:'ImperatorWatch', cls:'n-gold',   text:'Sunfire still standing. Graikos plays the long game like Rhunic.' },
+  { name:'ReportWatcher',  cls:'n-blue',   text:'Morris is the MVP of Phase II no question. Two factions one day.' },
+  { name:'RedBanner',      cls:'n-red',    text:'Nerevarine will be back. Lepidus always rises.' },
+  { name:'OlafFan',        cls:'n-blue',   text:'Olaf hunting crowns and he found Mia twice. Respect the title.' },
+  { name:'GoldGuard',      cls:'n-gold',   text:'The BBC anthem collection is a full soundtrack for this war. Respect.' },
+];
+
+let commIdx = 0;
+
+function appendAnthemMsg(name, cls, text, isAI) {
+  const div = document.createElement('div');
+  div.style.cssText = 'display:flex;flex-direction:column;gap:2px;';
+  const badge = isAI ? '<span style="background:#1a1200;color:#b8860b;font-size:9px;padding:1px 5px;border-radius:2px;letter-spacing:1px;margin-left:6px;font-weight:700;">BBC AI</span>' : '';
+  div.innerHTML = '<span style="font-size:11px;font-weight:600;" class="' + cls + '">' + name + badge + '</span>' +
+    '<span style="font-size:12px;color:#888;line-height:1.5;">' + text + '</span>' +
+    '<span style="font-size:9px;color:#333;">' + nowTime() + '</span>';
+  anthemChatEl.appendChild(div);
+  anthemChatEl.scrollTop = anthemChatEl.scrollHeight;
+  if (anthemChatEl.children.length > 80) anthemChatEl.removeChild(anthemChatEl.firstChild);
+}
+
+communityMsgs.slice(0, 5).forEach(m => appendAnthemMsg(m.name, m.cls, m.text, false));
+
+setInterval(() => {
+  const m = communityMsgs[commIdx % communityMsgs.length];
+  appendAnthemMsg(m.name, m.cls, m.text, false);
+  commIdx++;
+}, 10000);
+
+async function sendAnthemChat() {
+  const input = document.getElementById('anthem-chat-input');
+  const btn   = document.getElementById('anthem-chat-send');
+  const text  = input.value.trim();
+  if (!text) return;
+  appendAnthemMsg('You', 'n-gold', text, false);
+  input.value = '';
+  btn.disabled = true;
+  btn.textContent = '...';
+  const thinking = document.createElement('div');
+  thinking.style.cssText = 'display:flex;flex-direction:column;gap:2px;';
+  thinking.innerHTML = '<span style="font-size:11px;font-weight:600;color:#b8860b;">BBC Correspondent <span style="background:#1a1200;color:#b8860b;font-size:9px;padding:1px 5px;border-radius:2px;letter-spacing:1px;margin-left:4px;">BBC AI</span></span><span style="font-size:12px;color:#555;font-style:italic;">Consulting the war room...</span>';
+  anthemChatEl.appendChild(thinking);
+  anthemChatEl.scrollTop = anthemChatEl.scrollHeight;
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are the BBC Correspondent — the voice of the BlackFoot Broadcasting Channel, the independent press of the Legion Wars Season I. You speak with cinematic authority, dramatic flair, and journalistic precision. You ONLY discuss events within this fictional war universe. Never reference the real world.
+
+FACTION KNOWLEDGE:
+🔵 OCTAVIAN (Imperial Forces) — Blue. Supreme: Tyrant Emperor Cristian. Generals: Hannibal (redeemed — 10th Imperial Forces, 1631 kills vs Lando), JakJa "The Original" (3 consecutive wins), Olaf "Hunter of Thrones" (beat Mia twice), Morris (LOST to both Rhunic AND Ruvaak in Phase II — 6th Imperial Forces defeated twice). Phase II: 5 wins / 3 losses. Seized one city, one town.
+🟣 ANTONY (Pharaoh Division) — Purple. Supreme: Queen Mia "Cow Queen" (lost twice to Olaf, rebuilding). Generals: Illyria "Poet" (lost twice, rebuilding 11th Pharaoh), SamuilMokri (lost THREE formations — most punished commander), Ruvaak (DEFEATED Morris — significant Phase II victory for Antony), Angel (ONLY Antony bright spot — held city vs Hannibal, lone wall standing). Phase II: 2 wins / 4 losses — Ruvaak beat Morris, Angel held city vs Hannibal. Still under pressure.
+🔴 LEPIDUS (Tercio Corp) — Red. Supreme: Caudillo Rhunic "El Cid" (DEFEATED MORRIS in Phase II — Lepidus victory, vindication of patient strategy). Generals: Lando "The Loud One" (destroyed by Hannibal 1631 kills vs 668), EE (Pyrrhic win over Illyria), Nerevarine (lost to Cristian), Ivan (limited intel). Rebuilding across all fronts.
+🟡 SUNFIRE DOMINION — Neutral. High Imperator Graikos. General Hagehi "The Master Blaster". Last stable economy. 
+📡 BBC — Independent. BlackFoot commands Zulu warriors in Italy. "We do not bend."
+
+BBC ANTHEM COLLECTION — 4 tracks:
+1. "Nine Battles Deep" — Powerful Epic R&B. Phase II official anthem. Covers Morris, Mia, Rhunic, Illyria, Angel, SamuilMokri, Hannibal, Lando.
+2. "Static Over Thrones" — Aggressive Rap. War feed from the frontlines. BBC independence theme.
+3. "We Do Not Bend" — Epic War Anthem. BBC independence declaration. Response to Emperor Cristian's pressure.
+4. "War of the Three Crowns" — Rock Version. The opening of the Western Tri-Power Conflict. Octavian, Antony, Lepidus origins.
+
+3 BATTLES REMAIN ON THE HORIZON.
+
+Respond in 2-4 sentences. Be dramatic, sharp, and in-character as a war correspondent. Use faction colors and military titles. Never break character.`,
+        messages: [{ role: 'user', content: text }]
+      })
+    });
+    const data = await response.json();
+    const reply = data.content?.[0]?.text || 'Transmission lost. Standing by...';
+    anthemChatEl.removeChild(thinking);
+    appendAnthemMsg('BBC Correspondent', 'n-gold', reply, true);
+  } catch(err) {
+    anthemChatEl.removeChild(thinking);
+    appendAnthemMsg('BBC Correspondent', 'n-gold', 'Transmission interrupted. The war room monitors all fronts. Please stand by.', true);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Send';
+}
+
+document.getElementById('anthem-chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendAnthemChat();
+});
+// ── END ANTHEM AI CHAT ────────────────────────────────────────
+
+
+// ══════════════════════════════════════════════════════════════
+//  BBC ACCOUNT SYSTEM + PERSISTENT LIVE CHAT
+// ══════════════════════════════════════════════════════════════
+
+const FACTION_COLORS = { octavian:'#4a9eff', antony:'#a87fff', lepidus:'#ff5544', neutral:'#b8860b', sunfire:'#b8860b' };
+const FACTION_LABELS = { octavian:'🔵 Octavian', antony:'🟣 Antony', lepidus:'🔴 Lepidus', neutral:'📡 Neutral', sunfire:'🟡 Sunfire' };
+
+let currentUser = null;
+let selectedFaction = 'octavian';
+let chatPollInterval = null;
+let lastMsgCount = 0;
+
+async function storageGet(key, shared) {
+  try { const r = await window.storage.get(key, shared||false); return r ? JSON.parse(r.value) : null; } catch(e) { return null; }
+}
+async function storageSet(key, val, shared) {
+  try { await window.storage.set(key, JSON.stringify(val), shared||false); return true; } catch(e) { return false; }
+}
+
+function openAuth(tab) {
+  document.getElementById('auth-overlay').style.display = 'flex';
+  switchAuthTab(tab || 'login');
+  setTimeout(() => document.getElementById('auth-username').focus(), 100);
+}
+function closeAuth() {
+  document.getElementById('auth-overlay').style.display = 'none';
+  clearAuthError();
+}
+function switchAuthTab(tab) {
+  const isSignup = tab === 'signup';
+  document.getElementById('auth-title').textContent = isSignup ? 'Create Account' : 'Welcome Back';
+  document.getElementById('auth-sub').textContent = isSignup ? 'Join the BBC War Room community' : 'Log in to join the war room chat';
+  document.getElementById('signup-name-field').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('signup-faction-field').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('auth-switch-text').innerHTML = isSignup
+    ? 'Already have an account? <span onclick="switchAuthTab(\'login\')" style="color:#b8860b;cursor:pointer;font-weight:600;">Log in</span>'
+    : 'No account? <span onclick="switchAuthTab(\'signup\')" style="color:#b8860b;cursor:pointer;font-weight:600;">Sign up free</span>';
+  document.getElementById('auth-submit-btn').textContent = isSignup ? 'Create Account' : 'Log In';
+  document.getElementById('auth-title').dataset.tab = tab;
+  const lb = document.getElementById('tab-login-btn'), sb = document.getElementById('tab-signup-btn');
+  if (isSignup) { sb.style.background='#b8860b'; sb.style.color='#08080f'; lb.style.background='transparent'; lb.style.color='#555'; }
+  else { lb.style.background='#b8860b'; lb.style.color='#08080f'; sb.style.background='transparent'; sb.style.color='#555'; }
+  clearAuthError();
+}
+function showAuthError(msg) { const e=document.getElementById('auth-error'); e.textContent=msg; e.style.display='block'; }
+function clearAuthError() { document.getElementById('auth-error').style.display='none'; }
+function pickFaction(btn) {
+  document.querySelectorAll('.faction-pick').forEach(b => { b.style.borderColor='#2a2a3a'; b.style.color='#888'; });
+  selectedFaction = btn.dataset.faction;
+  btn.style.borderColor = FACTION_COLORS[selectedFaction];
+  btn.style.color = FACTION_COLORS[selectedFaction];
+}
+
+async function submitAuth() {
+  const tab = document.getElementById('auth-title').dataset.tab || 'login';
+  const username = document.getElementById('auth-username').value.trim().toLowerCase();
+  const password = document.getElementById('auth-password').value;
+  const dispName = document.getElementById('auth-displayname').value.trim() || username;
+  if (!username || username.length < 3) { showAuthError('Username must be at least 3 characters.'); return; }
+  if (!/^[a-z0-9_]+$/.test(username)) { showAuthError('Username: letters, numbers, underscores only.'); return; }
+  if (!password || password.length < 4) { showAuthError('Password must be at least 4 characters.'); return; }
+  const btn = document.getElementById('auth-submit-btn');
+  btn.textContent = '...'; btn.disabled = true;
+  if (tab === 'signup') {
+    const existing = await storageGet('user:' + username, true);
+    if (existing) { showAuthError('Username taken. Try another.'); btn.textContent='Create Account'; btn.disabled=false; return; }
+    const hash = btoa(unescape(encodeURIComponent(password + '::bbc::' + username)));
+    const userData = { username, displayName: dispName, faction: selectedFaction, hash, joined: Date.now() };
+    await storageSet('user:' + username, userData, true);
+    await storageSet('session', { username, displayName: dispName, faction: selectedFaction }, false);
+    loginSuccess(userData);
+  } else {
+    const userData = await storageGet('user:' + username, true);
+    if (!userData) { showAuthError('Account not found. Sign up first.'); btn.textContent='Log In'; btn.disabled=false; return; }
+    const hash = btoa(unescape(encodeURIComponent(password + '::bbc::' + username)));
+    if (hash !== userData.hash) { showAuthError('Incorrect password.'); btn.textContent='Log In'; btn.disabled=false; return; }
+    await storageSet('session', { username, displayName: userData.displayName, faction: userData.faction }, false);
+    loginSuccess(userData);
+  }
+}
+
+function loginSuccess(userData) {
+  currentUser = userData;
+  closeAuth();
+  document.getElementById('chat-gate').style.display = 'none';
+  document.getElementById('chat-live').style.display = 'flex';
+  const color = FACTION_COLORS[userData.faction] || '#b8860b';
+  document.getElementById('chat-username-badge').innerHTML =
+    '<span style="color:' + color + ';font-weight:700;">' + escHtml(userData.displayName || userData.username) + '</span>' +
+    ' <span style="font-size:9px;color:#444;">' + (FACTION_LABELS[userData.faction] || '') + '</span>';
+  loadChatHistory();
+  startChatPoll();
+  document.getElementById('send-btn').onclick = sendUserMessage;
+  document.getElementById('chat-input').onkeydown = (e) => { if (e.key === 'Enter') sendUserMessage(); };
+}
+
+async function logoutUser() {
+  currentUser = null; stopChatPoll();
+  await storageSet('session', null, false);
+  document.getElementById('chat-live').style.display = 'none';
+  document.getElementById('chat-gate').style.display = 'flex';
+  document.getElementById('chat-messages').innerHTML = '';
+}
+
+async function checkSession() {
+  const session = await storageGet('session', false);
+  if (!session || !session.username) return;
+  const userData = await storageGet('user:' + session.username, true);
+  if (userData) loginSuccess(userData);
+}
+
+async function sendUserMessage() {
+  const inp = document.getElementById('chat-input');
+  const text = inp.value.trim();
+  if (!text || !currentUser) return;
+  inp.value = '';
+  let msgs = await storageGet('chat:messages', true) || [];
+  msgs.push({ id: Date.now()+Math.random(), username: currentUser.username, displayName: currentUser.displayName || currentUser.username, faction: currentUser.faction, text, time: Date.now() });
+  if (msgs.length > 100) msgs = msgs.slice(-100);
+  await storageSet('chat:messages', msgs, true);
+  renderChatMessages(msgs);
+}
+
+async function loadChatHistory() {
+  const msgs = await storageGet('chat:messages', true) || [];
+  lastMsgCount = msgs.length;
+  renderChatMessages(msgs);
+}
+
+function renderChatMessages(msgs) {
+  const container = document.getElementById('chat-messages');
+  container.innerHTML = '';
+  if (msgs.length === 0) {
+    seedMsgs.forEach(m => addChatBubble(container, m.name, '#b8860b', m.text, m.t || nowTime()));
+    return;
+  }
+  msgs.forEach(m => addChatBubble(container, m.displayName, FACTION_COLORS[m.faction]||'#b8860b', m.text, fmtMsgTime(m.time)));
+  container.scrollTop = container.scrollHeight;
+}
+
+function addChatBubble(container, name, color, text, time) {
+  const div = document.createElement('div');
+  div.className = 'msg';
+  div.innerHTML = '<span class="msg-name" style="color:' + color + ';">' + escHtml(name) + '</span><span class="msg-text">' + escHtml(text) + '</span><span class="msg-time">' + time + '</span>';
+  container.appendChild(div);
+}
+
+function fmtMsgTime(ts) { const d=new Date(ts); return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); }
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function startChatPoll() {
+  stopChatPoll();
+  chatPollInterval = setInterval(async () => {
+    const msgs = await storageGet('chat:messages', true) || [];
+    if (msgs.length !== lastMsgCount) { lastMsgCount = msgs.length; renderChatMessages(msgs); }
+  }, 3000);
+}
+function stopChatPoll() { if (chatPollInterval) { clearInterval(chatPollInterval); chatPollInterval = null; } }
+
+document.getElementById('auth-overlay').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('auth-overlay')) closeAuth();
+});
+
+window.addEventListener('load', () => { setTimeout(checkSession, 600); });
+// ══════════════════════════════════════════════════════════════
+</script>
+
+<style>
+.faction-pick.selected { border-color: var(--faction-color, #b8860b) !important; color: var(--faction-color, #b8860b) !important; }
+#chat-live { display:none; }
+#chat-gate { display:flex; }
+</style>
+
+<!-- AUTH MODAL -->
+<div id="auth-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:1000; align-items:center; justify-content:center;">
+  <div style="background:#0b0b18; border:1px solid #2a2a3a; border-radius:14px; padding:28px; width:320px; max-width:90vw; position:relative;">
+
+    <!-- Close -->
+    <button onclick="closeAuth()" style="position:absolute; top:14px; right:16px; background:none; border:none; color:#555; font-size:18px; cursor:pointer; line-height:1;">✕</button>
+
+    <!-- Logo -->
+    <div style="text-align:center; margin-bottom:20px;">
+      <div style="width:44px; height:44px; background:#b8860b; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:#08080f; margin:0 auto 10px;">BBC</div>
+      <div style="font-size:15px; font-weight:600; color:#f0ede6;" id="auth-title">Welcome Back</div>
+      <div style="font-size:11px; color:#555; margin-top:3px;" id="auth-sub">Log in to join the war room chat</div>
+    </div>
+
+    <!-- Tab switcher -->
+    <div style="display:flex; background:#08080f; border-radius:8px; padding:3px; margin-bottom:20px; border:1px solid #1e1e2e;">
+      <button id="tab-login-btn" onclick="switchAuthTab('login')" style="flex:1; padding:7px; border:none; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; background:#b8860b; color:#08080f; transition:all 0.15s;">Log In</button>
+      <button id="tab-signup-btn" onclick="switchAuthTab('signup')" style="flex:1; padding:7px; border:none; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; background:transparent; color:#555; transition:all 0.15s;">Sign Up</button>
+    </div>
+
+    <!-- Form -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div id="signup-name-field" style="display:none;">
+        <label style="font-size:11px; color:#888; font-weight:600; letter-spacing:0.5px; display:block; margin-bottom:4px;">DISPLAY NAME</label>
+        <input id="auth-displayname" type="text" placeholder="e.g. IronBear, WolfRunning..." maxlength="20"
+          style="width:100%; background:#08080f; border:1px solid #2a2a3a; border-radius:6px; color:#f0ede6; font-size:13px; padding:9px 12px; outline:none; font-family:inherit; box-sizing:border-box;"
+          onfocus="this.style.borderColor='#b8860b'" onblur="this.style.borderColor='#2a2a3a'" />
+      </div>
+      <div>
+        <label style="font-size:11px; color:#888; font-weight:600; letter-spacing:0.5px; display:block; margin-bottom:4px;">USERNAME</label>
+        <input id="auth-username" type="text" placeholder="username" maxlength="20"
+          style="width:100%; background:#08080f; border:1px solid #2a2a3a; border-radius:6px; color:#f0ede6; font-size:13px; padding:9px 12px; outline:none; font-family:inherit; box-sizing:border-box;"
+          onfocus="this.style.borderColor='#b8860b'" onblur="this.style.borderColor='#2a2a3a'" />
+      </div>
+      <div>
+        <label style="font-size:11px; color:#888; font-weight:600; letter-spacing:0.5px; display:block; margin-bottom:4px;">PASSWORD</label>
+        <input id="auth-password" type="password" placeholder="password" maxlength="40"
+          style="width:100%; background:#08080f; border:1px solid #2a2a3a; border-radius:6px; color:#f0ede6; font-size:13px; padding:9px 12px; outline:none; font-family:inherit; box-sizing:border-box;"
+          onfocus="this.style.borderColor='#b8860b'" onblur="this.style.borderColor='#2a2a3a'"
+          onkeydown="if(event.key==='Enter') submitAuth()" />
+      </div>
+
+      <!-- Faction picker (signup only) -->
+      <div id="signup-faction-field" style="display:none;">
+        <label style="font-size:11px; color:#888; font-weight:600; letter-spacing:0.5px; display:block; margin-bottom:6px;">YOUR FACTION</label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;" id="faction-picker">
+          <button class="faction-pick" data-faction="octavian" data-color="#4a9eff" onclick="pickFaction(this)"
+            style="padding:7px; background:#0d2044; border:1px solid #4a9eff; border-radius:6px; color:#4a9eff; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit;">🔵 Octavian</button>
+          <button class="faction-pick" data-faction="antony" data-color="#a87fff" onclick="pickFaction(this)"
+            style="padding:7px; background:#1a0d44; border:1px solid #2a2a3a; border-radius:6px; color:#888; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit;">🟣 Antony</button>
+          <button class="faction-pick" data-faction="lepidus" data-color="#ff5544" onclick="pickFaction(this)"
+            style="padding:7px; background:#2a0d0d; border:1px solid #2a2a3a; border-radius:6px; color:#888; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit;">🔴 Lepidus</button>
+          <button class="faction-pick" data-faction="neutral" data-color="#b8860b" onclick="pickFaction(this)"
+            style="padding:7px; background:#1a1200; border:1px solid #2a2a3a; border-radius:6px; color:#888; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit;">📡 Neutral</button>
+        </div>
+      </div>
+
+      <!-- Error message -->
+      <div id="auth-error" style="display:none; background:#2a0d0d; border:1px solid #ff5544; border-radius:6px; padding:8px 12px; font-size:12px; color:#ff5544; text-align:center;"></div>
+
+      <!-- Submit -->
+      <button id="auth-submit-btn" onclick="submitAuth()"
+        style="width:100%; background:#b8860b; border:none; border-radius:6px; color:#08080f; font-size:14px; font-weight:700; padding:11px; cursor:pointer; font-family:inherit; margin-top:4px;">Log In</button>
+
+      <div style="text-align:center; font-size:11px; color:#555;" id="auth-switch-text">
+        No account? <span onclick="switchAuthTab('signup')" style="color:#b8860b; cursor:pointer; font-weight:600;">Sign up free</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
